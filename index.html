@@ -779,7 +779,7 @@ function lockCell(cx,cy,s){x.save();x.beginPath();x.rect(cx-s/2,cy-s/2,s,s);x.cl
 x.beginPath();x.ellipse(cx,cy+s*.42,s*.34,s*.28,0,Math.PI,2*Math.PI);x.fill();x.restore();x.lineWidth=2;x.strokeStyle='#4a4658';x.strokeRect(cx-s/2,cy-s/2,s,s)}
 /* ---------- screens ---------- */
 
-let IV=null;const IVHIT=8.05;
+let IV=null;const IVHIT=38.05;
 function ivStart(){if(IV||window.IVdone||S!=='title')return;let v;try{v=document.createElement('video')}catch(e){return}v.src='intro.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.volume=.95;
 IV={v,ok:0,end:0,fa:1,t0:performance.now()};tImp=0;tp=[];ring=null;v.addEventListener('playing',()=>{if(IV&&IV.v===v)IV.ok=1});v.addEventListener('ended',()=>{if(IV&&IV.v===v)IV.end=1});v.addEventListener('error',()=>{if(IV&&IV.v===v&&!IV.ok)ivStop(0)});
 const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{if(!IV||IV.v!==v)return;v.muted=true;const p2=v.play();if(p2&&p2.catch)p2.catch(()=>ivStop(0))});
@@ -1060,7 +1060,7 @@ tx((i+1)+'.',cols[0],y,19,c,4);tx(String(e.n||'???').slice(0,3),cols[1],y,21,c,4
 if(bTab===2){tx(String(e.r|0),cols[2],y,21,c,4);tx(String(e.w|0),cols[3],y,19,c,4);tx(String(e.l|0),cols[4],y,19,c,4)}
 else{tx(String(e.s|0),cols[2],y,21,c,4);tx(((CH[e.ch]||{}).nm||'?')+(e.w?' ★':''),cols[3],y,16,c,4);tx(String(e.c||0),cols[4],y,19,c,4)}});}
 /* ---------- News-Popup auf dem Startbildschirm ---------- */
-const GAME_V='0.298',NEWS_V='2026-11-arcade';function drawVer(){x.save();x.font='14px '+F;x.textAlign='right';x.textBaseline='bottom';x.lineWidth=4;x.strokeStyle='#000';x.lineJoin='round';x.strokeText('Version '+GAME_V,W-12,H-8);x.fillStyle='#cfc6e6';x.fillText('Version '+GAME_V,W-12,H-8);x.restore()}let newsOpen=true,newsT0=0;try{if(localStorage.getItem('lackpow_news')===NEWS_V)newsOpen=false}catch(e){}
+const GAME_V='0.299',NEWS_V='2026-11-arcade';function drawVer(){x.save();x.font='14px '+F;x.textAlign='right';x.textBaseline='bottom';x.lineWidth=4;x.strokeStyle='#000';x.lineJoin='round';x.strokeText('Version '+GAME_V,W-12,H-8);x.fillStyle='#cfc6e6';x.fillText('Version '+GAME_V,W-12,H-8);x.restore()}let newsOpen=true,newsT0=0;try{if(localStorage.getItem('lackpow_news')===NEWS_V)newsOpen=false}catch(e){}
 function newsClose(never){newsOpen=false;lt=performance.now();if(never){try{localStorage.setItem('lackpow_news',NEWS_V)}catch(e){}}}
 const NEWS=[['ARCADE-MODUS FREIGESCHALTET','Kämpf dich in 7 Kämpfen an die Spitze. Mit Continue, Punkten und Bestenliste.','#ffd23a'],['ENDGEGNER INSTALLIERT','Ganz oben im Turm wartet Lackspatz auf dich.','#ff6a3a'],['GEHEIMER GEGNER INSTALLIERT','Nur wer perfekt kämpft, wird ihn finden ...','#7dffb0']];
 function drawNews(){drawVer();if(!newsOpen)return;const te=(performance.now()-tT)/1000;if(te<2.3||IV){newsT0=0;return}if(!newsT0)newsT0=performance.now();const q=Math.min(1,(performance.now()-newsT0)/350),e=eo(q),O=OX();
