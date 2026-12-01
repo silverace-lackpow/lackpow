@@ -779,7 +779,7 @@ function lockCell(cx,cy,s){x.save();x.beginPath();x.rect(cx-s/2,cy-s/2,s,s);x.cl
 x.beginPath();x.ellipse(cx,cy+s*.42,s*.34,s*.28,0,Math.PI,2*Math.PI);x.fill();x.restore();x.lineWidth=2;x.strokeStyle='#4a4658';x.strokeRect(cx-s/2,cy-s/2,s,s)}
 /* ---------- screens ---------- */
 
-let IV=null;const IVHIT=38.05;
+let IV=null;const IVHIT=36.55;
 function ivStart(){if(IV||window.IVdone||S!=='title')return;let v;try{v=document.createElement('video')}catch(e){return}v.src='intro.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.volume=.95;
 IV={v,ok:0,end:0,fa:1,t0:performance.now()};tImp=0;tp=[];ring=null;v.addEventListener('playing',()=>{if(IV&&IV.v===v)IV.ok=1});v.addEventListener('ended',()=>{if(IV&&IV.v===v)IV.end=1});v.addEventListener('error',()=>{if(IV&&IV.v===v&&!IV.ok)ivStop(0)});
 const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{if(!IV||IV.v!==v)return;v.muted=true;const p2=v.play();if(p2&&p2.catch)p2.catch(()=>ivStop(0))});
@@ -1060,7 +1060,7 @@ tx((i+1)+'.',cols[0],y,19,c,4);tx(String(e.n||'???').slice(0,3),cols[1],y,21,c,4
 if(bTab===2){tx(String(e.r|0),cols[2],y,21,c,4);tx(String(e.w|0),cols[3],y,19,c,4);tx(String(e.l|0),cols[4],y,19,c,4)}
 else{tx(String(e.s|0),cols[2],y,21,c,4);tx(((CH[e.ch]||{}).nm||'?')+(e.w?' ★':''),cols[3],y,16,c,4);tx(String(e.c||0),cols[4],y,19,c,4)}});}
 /* ---------- News-Popup auf dem Startbildschirm ---------- */
-const GAME_V='0.299',NEWS_V='2026-11-arcade';function drawVer(){x.save();x.font='14px '+F;x.textAlign='right';x.textBaseline='bottom';x.lineWidth=4;x.strokeStyle='#000';x.lineJoin='round';x.strokeText('Version '+GAME_V,W-12,H-8);x.fillStyle='#cfc6e6';x.fillText('Version '+GAME_V,W-12,H-8);x.restore()}let newsOpen=true,newsT0=0;try{if(localStorage.getItem('lackpow_news')===NEWS_V)newsOpen=false}catch(e){}
+const GAME_V='0.300',NEWS_V='2026-11-arcade';function drawVer(){x.save();x.font='14px '+F;x.textAlign='right';x.textBaseline='bottom';x.lineWidth=4;x.strokeStyle='#000';x.lineJoin='round';x.strokeText('Version '+GAME_V,W-12,H-8);x.fillStyle='#cfc6e6';x.fillText('Version '+GAME_V,W-12,H-8);x.restore()}let newsOpen=true,newsT0=0;try{if(localStorage.getItem('lackpow_news')===NEWS_V)newsOpen=false}catch(e){}
 function newsClose(never){newsOpen=false;lt=performance.now();if(never){try{localStorage.setItem('lackpow_news',NEWS_V)}catch(e){}}}
 const NEWS=[['ARCADE-MODUS FREIGESCHALTET','Kämpf dich in 7 Kämpfen an die Spitze. Mit Continue, Punkten und Bestenliste.','#ffd23a'],['ENDGEGNER INSTALLIERT','Ganz oben im Turm wartet Lackspatz auf dich.','#ff6a3a'],['GEHEIMER GEGNER INSTALLIERT','Nur wer perfekt kämpft, wird ihn finden ...','#7dffb0']];
 function drawNews(){drawVer();if(!newsOpen)return;const te=(performance.now()-tT)/1000;if(te<2.3||IV){newsT0=0;return}if(!newsT0)newsT0=performance.now();const q=Math.min(1,(performance.now()-newsT0)/350),e=eo(q),O=OX();
@@ -1082,7 +1082,7 @@ dec(MUSB64B,bf=>{MUS.buf2=bf});dec(MUSB64C,bf=>{MUS.buf3=bf});dec(MUSB64,bf=>{MU
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,musInit,{passive:true}));
 function musTrack(want,buf,k,le){const sk='src'+k,gk='g'+k,vk='v'+k;if(!buf)return;if(want&&!MUS[sk]){try{const s=MUS.ctx.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=.1;s.loopEnd=Math.max(1,le);s.connect(MUS[gk]);s.start(0,0);MUS[sk]=s}catch(e){}}}
 const STGB64=[B[591],B[592],B[593],B[594],B[595],B[596],B[597],B[598],B[599],B[600]];MUS.sb={};MUS.sd={};function musStg(){const i=typeof stg==='number'?stg:-1;if(i<0||!STGB64[i]||!MUS.ctx)return null;if(MUS.sb[i])return MUS.sb[i];if(!MUS.sd[i]){MUS.sd[i]=1;try{const z=atob(STGB64[i]),b=new Uint8Array(z.length);for(let k=0;k<z.length;k++)b[k]=z.charCodeAt(k);MUS.ctx.decodeAudioData(b.buffer,bf=>{MUS.sb[i]=bf},()=>{MUS.sd[i]=2})}catch(e){MUS.sd[i]=2}}return null}
-function musUpd(dt){if(!MUS.ctx)return;const inF=S==='fin'||S==='fxk'||(S==='end'&&MUS.v3>.02),inG=S==='intro'||S==='fight'||S==='end'||S==='fin'||S==='fxk',want=opt.mus&&inG&&!(inF&&MUS.buf3),want3=opt.mus&&inF,want2=opt.mus&&!inG&&!paused&&!IV;
+function musUpd(dt){if(!MUS.ctx)return;const inF=S==='fin'||S==='fxk'||(S==='end'&&MUS.v3>.02),inG=S==='intro'||S==='fight'||S==='end'||S==='fin'||S==='fxk',want=opt.mus&&inG&&!(inF&&MUS.buf3),want3=opt.mus&&inF,want2=opt.mus&&!inG&&!paused;
 const tg3=want3?(paused?.25:.6):0;if(MUS.buf3){if(want3&&!MUS.src3){try{const s=MUS.ctx.createBufferSource();s.buffer=MUS.buf3;s.connect(MUS.g3);s.start(0,0);MUS.src3=s}catch(e){}}MUS.v3+=(tg3-MUS.v3)*Math.min(1,dt*(want3?6:1.5));if(!want3&&MUS.v3<.01){MUS.v3=0;if(MUS.src3){try{MUS.src3.stop()}catch(e){}MUS.src3.disconnect();MUS.src3=null}}MUS.g3.gain.value=MUS.v3}
 const tg=want?(paused?.22:.5):0,tg2=want2?.42:0;
 {const SB_=musStg(),FB=SB_||(STGB64[stg]&&MUS.sd[stg]!==2?null:MUS.buf);if(FB){if(MUS.src&&MUS.src.buffer!==FB){try{MUS.src.stop()}catch(e){}MUS.src.disconnect();MUS.src=null}musTrack(want,FB,'',FB.duration-.04);MUS.v+=(tg-MUS.v)*Math.min(1,dt*(want?3:2.5));if(!want&&MUS.v<.01){MUS.v=0;if(MUS.src){try{MUS.src.stop()}catch(e){}MUS.src.disconnect();MUS.src=null}}MUS.g.gain.value=MUS.v}}
